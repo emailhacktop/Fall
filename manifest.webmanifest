@@ -1,0 +1,21 @@
+{
+  "name": "فال حافظ",
+  "short_name": "فال حافظ",
+  "description": "فال حافظ آفلاین با ۱۰۰ غزل و چهار بیت برای هر فال",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15352b",
+  "theme_color": "#15352b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
