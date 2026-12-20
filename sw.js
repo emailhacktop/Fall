@@ -1,16 +1,17 @@
-const CACHE_NAME = "hafez-fal-v7";
+const CACHE_NAME = "hafez-fal-v8";
 const APP_FILES = [
   "./",
   "./index.html",
   "./ghazals.json",
   "./interpretations.json",
+  "./mushaira_verses.json",
   "./manifest.webmanifest",
   "./icon.svg",
   "./assets/splash.png",
   "./assets/bg.jpg",
   "./assets/NotoNastaliqUrdu-Regular.ttf"
 ];
-const DATA_FILES = new Set(["ghazals.json", "interpretations.json"]);
+const DATA_FILES = new Set(["ghazals.json", "interpretations.json", "mushaira_verses.json"]);
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));

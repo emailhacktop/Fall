@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#16372c">
-  <meta name="description" content="فال حافظ آفلاین و سازگار با موبایل؛ هر ۴۹۵ غزل، چهار بیت و برداشتی کوتاه برای هر نیت.">
+  <meta name="description" content="فال حافظ و مشاعرهٔ آفلاین با ۴۹۵ غزل؛ بیت‌ها با حرف آغازین و بدون تکرار در نشست.">
   <title>فال حافظ</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -72,6 +72,7 @@
     }
     .brand-mark svg { width: 28px; height: 28px; }
     .brand-title { margin: 0; color: var(--gold-light); font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.45; }
+    .header-tools { display: flex; align-items: center; gap: 9px; }
     .header-note {
       display: flex; align-items: center; gap: 7px; color: var(--gold-light); font-size: 12px;
       padding: 8px 11px; border: 1px solid rgba(216,181,108,.26); border-radius: 999px;
@@ -90,6 +91,26 @@
     #guidePage { grid-column: 1 / -1; grid-row: 1; width: min(100%, 820px); max-width: none; justify-self: center; padding: 12px 0; }
     .layout.fortune-mode { grid-template-columns: minmax(0,1fr); gap: 24px; justify-items: center; }
     .layout.fortune-mode .stage { grid-column: 1; grid-row: 1; width: min(100%, 580px); margin-inline: auto; }
+    .layout.mushaira-mode { grid-template-columns: minmax(0,1fr); gap: 24px; justify-items: center; }
+    .mushaira-page { grid-column: 1; grid-row: 1; width: min(100%, 760px); margin-inline: auto; padding: 12px 0; }
+    .mushaira-panel { width: 100%; padding: clamp(18px, 4vw, 32px); }
+    .mushaira-title { margin: 0; color: #fff0ca; font-family: var(--serif); font-size: clamp(28px, 4vw, 38px); font-weight: 400; line-height: 1.7; text-align: center; }
+    .mushaira-lead { max-width: 620px; margin: 8px auto 22px; color: #e5ddca; font-size: 13px; line-height: 2; text-align: center; }
+    .mushaira-form { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 11px; max-width: 520px; margin: 0 auto; }
+    .mushaira-field { display: grid; gap: 7px; color: var(--gold-light); font-size: 12px; }
+    .mushaira-input { width: 100%; min-height: 48px; padding: 9px 14px; border: 1px solid rgba(216,181,108,.48); border-radius: 12px; outline: none; color: #fff3d7; background: rgba(5,22,16,.58); font: 600 18px var(--ui); }
+    .mushaira-input::placeholder { color: #a89c80; font-size: 13px; font-weight: 400; }
+    .mushaira-input:focus { border-color: var(--gold-light); box-shadow: 0 0 0 3px rgba(216,181,108,.15); }
+    .mushaira-status { min-height: 24px; margin: 14px auto 0; color: #d7cba9; font-size: 12px; line-height: 1.9; text-align: center; }
+    .mushaira-count { margin: 4px 0 0; color: #bdb7a6; font-size: 11px; text-align: center; }
+    .mushaira-result { margin: 22px auto 0; padding: clamp(18px, 4vw, 28px); border: 1px solid rgba(216,181,108,.48); border-radius: 18px; background: radial-gradient(ellipse at 50% 0%, rgba(216,181,108,.14), transparent 60%), rgba(5,22,16,.42); box-shadow: inset 0 1px rgba(255,255,255,.05); }
+    .mushaira-result-label { margin: 0 0 12px; color: var(--gold); font-size: 11px; text-align: center; }
+    .mushaira-verse { margin: 0; color: #fff0ca; font-family: var(--serif); font-size: clamp(17px, 2.5vw, 23px); line-height: 2.15; text-align: center; }
+    .mushaira-misra { display: block; }
+    .mushaira-misra + .mushaira-misra { margin-top: 5px; }
+    .mushaira-meta { display: flex; justify-content: center; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 14px; color: #d2c8ad; font-size: 11px; }
+    .mushaira-meta a { color: var(--gold-light); text-underline-offset: 3px; }
+    .mushaira-actions { margin-top: 17px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 9px; margin: 0 0 15px;
       color: var(--gold); font-size: 12px; letter-spacing: .1em;
@@ -209,12 +230,20 @@
       .intro { order: 2; width: min(100%, 600px); max-width: none; margin-inline: auto; padding: 0 2px 6px; text-align: center; }
       .intro .eyebrow, .ornament { margin-inline: auto; }
       .guide-box { text-align: right; }
+      .mushaira-page { width: min(100%, 720px); }
+    }
+    @media (max-width: 520px) {
+      .mushaira-form { grid-template-columns: minmax(0,1fr); }
+      .mushaira-form .draw-button { width: 100%; }
+      .mushaira-panel { padding: 17px; }
     }
     @media (max-width: 390px) {
       .shell { padding-inline: 12px; }
       .site-header { gap: 8px; }
       .brand-mark { width: 38px; height: 38px; }
       .brand-title { font-size: 20px; }
+      .header-tools { gap: 6px; }
+      .header-tools .action-button { min-height: 35px; padding: 6px 10px; font-size: 10px; }
       .header-note { padding: 7px 9px; font-size: 10px; }
       .layout { padding-top: 12px; }
       .card-frame { padding: 5px; }
@@ -263,7 +292,10 @@
       </span>
       <div><h1 class="brand-title">فال حافظ</h1></div>
     </div>
-    <div class="header-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="12" r="5.1" stroke="currentColor" stroke-width="1.5"/></svg><span>۴۹۵ غزل</span></div>
+    <div class="header-tools">
+      <button class="action-button" id="openMushairaNav" type="button" aria-label="رفتن به بخش مشاعره">مشاعره</button>
+      <div class="header-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="12" r="5.1" stroke="currentColor" stroke-width="1.5"/></svg><span>۴۹۵ غزل</span></div>
+    </div>
   </header>
 
   <main class="layout shell guide-mode" id="pageLayout">
@@ -327,13 +359,42 @@
         <p class="guide-action-note">پس از خواندن راهنما و نیت کردن، برای گشودن فال دکمه را بزنید.</p>
         <button class="draw-button guide-start-button" id="startFalButton" type="button" disabled><span class="button-symbol" aria-hidden="true">✦</span>نیت کردم، فال بگیر</button>
         <p class="guide-action-note" id="dataStatus" role="status" aria-live="polite">فایل‌های غزل و تعبیر در حال بارگذاری‌اند…</p>
+        <p class="guide-action-note">برای بازیِ جداگانه با بیت‌های کامل حافظ، حرف آغازین را انتخاب کنید:</p>
+        <button class="action-button" id="openMushairaButton" type="button" aria-label="رفتن به بخش مشاعره">✦ مشاعره با حافظ</button>
       </div>
     </aside>
+
+    <section class="mushaira-page" id="mushairaPage" aria-labelledby="mushairaTitle" hidden aria-hidden="true" tabindex="-1">
+      <div class="guide-box mushaira-panel">
+        <p class="eyebrow">بیتی تازه از دیوان حافظ</p>
+        <h2 class="mushaira-title" id="mushairaTitle">مشاعره</h2>
+        <p class="mushaira-lead">یک حرف وارد کنید؛ برنامه از میان بیت‌های کاملِ همهٔ ۴۹۵ غزل، بیتی را به‌تصادف برمی‌گزیند که مصرع نخستش با آن حرف آغاز می‌شود. در همین نشست، بیتی که یک‌بار نمایش داده شده دوباره انتخاب نمی‌شود.</p>
+        <form class="mushaira-form" id="mushairaForm">
+          <label class="mushaira-field" for="mushairaLetter">
+            <span>حرف آغازینِ مصرع اول</span>
+            <input class="mushaira-input" id="mushairaLetter" name="letter" type="text" maxlength="3" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="مثلاً ا یا ب" required>
+          </label>
+          <button class="draw-button" id="mushairaSubmitButton" type="submit" disabled>بیت تازه بیاور</button>
+        </form>
+        <p class="mushaira-status" id="mushairaStatus" role="status" aria-live="polite">فایل بیت‌های کامل پس از ورود به این بخش بارگذاری می‌شود.</p>
+        <p class="mushaira-count" id="mushairaCount">در این نشست هنوز بیتی نمایش داده نشده است.</p>
+        <article class="mushaira-result" id="mushairaResult" aria-live="polite" hidden>
+          <p class="mushaira-result-label" id="mushairaResultLabel"></p>
+          <p class="mushaira-verse" dir="rtl"><span class="mushaira-misra" id="mushairaRight"></span><span class="mushaira-misra" id="mushairaLeft"></span></p>
+          <div class="mushaira-meta"><span id="mushairaGhazal"></span><a id="mushairaSource" href="#" target="_blank" rel="noopener noreferrer">متن غزل در گنجور ↗</a></div>
+        </article>
+        <div class="actions mushaira-actions">
+          <button class="action-button" id="mushairaResetButton" type="button" disabled>پاک‌کردن سابقه و شروع دوباره</button>
+          <button class="action-button" id="mushairaRetryButton" type="button" hidden>بارگذاری دوباره</button>
+          <button class="action-button" id="mushairaBackButton" type="button">بازگشت به راهنما</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer shell">
     <span class="creator-credit">کاری از aminsystem2000</span><br>
-    متن غزل‌ها: <a href="https://ganjoor.net/hafez/ghazal" target="_blank" rel="noopener noreferrer">گنجور · غزلیات حافظ</a>؛ هر کارت چهار بیت از غزلِ منبع را نشان می‌دهد.<br>
+    متن غزل‌ها: <a href="https://ganjoor.net/hafez/ghazal" target="_blank" rel="noopener noreferrer">گنجور · غزلیات حافظ</a>؛ هر کارت چهار بیت و مشاعره هر ۴٬۱۹۳ بیتِ کامل را در بر می‌گیرد.<br>
     قلمِ نستعلیق: Noto Nastaliq Urdu، با مجوز SIL Open Font License 1.1. تصویرِ زمینه همان تصویرِ ارسالی شماست.
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -343,7 +404,19 @@
   <script>
     "use strict";
     let FALS = [];
+    let MUSHAIRA_VERSES = [];
     const toFa = value => String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+    const mushairaLetters = Object.freeze({
+      "آ": "ا", "أ": "ا", "إ": "ا", "ٱ": "ا", "ي": "ی", "ى": "ی",
+      "ك": "ک", "ة": "ه", "ؤ": "و", "ئ": "ی"
+    });
+    function normalizeMushairaLetter(value) {
+      const text = String(value || "").normalize("NFKC").replace(/[\u064b-\u065f\u0670\u0640]/g, "");
+      for (const char of text) {
+        if (/\p{L}/u.test(char)) return mushairaLetters[char] || char;
+      }
+      return "";
+    }
     function randomIndex(length) {
       const range = 0x100000000;
       const limit = Math.floor(range / length) * length;
@@ -372,6 +445,171 @@
     const toast = document.getElementById("toast");
     const printSheet = document.getElementById("printSheet");
     const dataStatus = document.getElementById("dataStatus");
+    const mushairaPage = document.getElementById("mushairaPage");
+    const mushairaForm = document.getElementById("mushairaForm");
+    const mushairaLetterInput = document.getElementById("mushairaLetter");
+    const mushairaSubmitButton = document.getElementById("mushairaSubmitButton");
+    const mushairaStatus = document.getElementById("mushairaStatus");
+    const mushairaCount = document.getElementById("mushairaCount");
+    const mushairaResult = document.getElementById("mushairaResult");
+    const mushairaResultLabel = document.getElementById("mushairaResultLabel");
+    const mushairaRight = document.getElementById("mushairaRight");
+    const mushairaLeft = document.getElementById("mushairaLeft");
+    const mushairaGhazal = document.getElementById("mushairaGhazal");
+    const mushairaSource = document.getElementById("mushairaSource");
+    const mushairaResetButton = document.getElementById("mushairaResetButton");
+    const mushairaRetryButton = document.getElementById("mushairaRetryButton");
+    const MUSH_HISTORY_KEY = "hafez-fal-mushaira-used-v1";
+    const MUSHAIRA_COUPLET_COUNT = 4193;
+    let usedMushairaIds = new Set();
+    let mushairaByLetter = new Map();
+    let mushairaDataReady = false;
+    let mushairaLoadPromise = null;
+    try {
+      const savedHistory = JSON.parse(window.sessionStorage.getItem(MUSH_HISTORY_KEY) || "[]");
+      if (Array.isArray(savedHistory)) {
+        usedMushairaIds = new Set(savedHistory.filter(id => typeof id === "string"));
+      }
+    } catch (_) {}
+
+    function saveMushairaHistory() {
+      try { window.sessionStorage.setItem(MUSH_HISTORY_KEY, JSON.stringify([...usedMushairaIds])); }
+      catch (_) { /* The in-memory history still prevents repeats until this tab closes. */ }
+    }
+    function updateMushairaCount() {
+      const count = usedMushairaIds.size;
+      mushairaCount.textContent = count
+        ? `در این نشست ${toFa(count)} بیت نمایش داده شده است؛ هیچ‌کدام دوباره انتخاب نمی‌شوند.`
+        : "در این نشست هنوز بیتی نمایش داده نشده است.";
+      mushairaResetButton.disabled = count === 0;
+    }
+    function clearMushairaResult() {
+      mushairaResult.hidden = true;
+      mushairaResultLabel.textContent = "";
+      mushairaRight.textContent = "";
+      mushairaLeft.textContent = "";
+      mushairaGhazal.textContent = "";
+      mushairaSource.removeAttribute("href");
+    }
+    function loadMushairaData() {
+      if (mushairaDataReady) return Promise.resolve();
+      if (mushairaLoadPromise) return mushairaLoadPromise;
+      mushairaStatus.textContent = "فایل ۴٬۱۹۳ بیت کامل در حال بارگذاری است…";
+      mushairaSubmitButton.disabled = true;
+      mushairaRetryButton.hidden = true;
+      mushairaLoadPromise = (async () => {
+        try {
+          const response = await fetch("./mushaira_verses.json", { cache: "no-cache" });
+          if (!response.ok) throw new Error("Could not load mushaira_verses.json");
+          const corpus = await response.json();
+          if (!corpus || typeof corpus !== "object" || Array.isArray(corpus)) {
+            throw new Error("مشاعره corpus must be keyed by ghazal number");
+          }
+          const codes = Object.keys(corpus);
+          if (codes.length !== 495 || codes.some((code, index) => code !== String(index + 1))) {
+            throw new Error("مشاعره corpus must use sorted ghazal keys 1 through 495");
+          }
+          const seen = new Set();
+          const byLetter = new Map();
+          const verses = [];
+          for (const code of codes) {
+            const couplets = corpus[code];
+            if (!Array.isArray(couplets) || couplets.length < 4) {
+              throw new Error(`Incomplete مشاعره couplets for ghazal ${code}`);
+            }
+            for (let index = 0; index < couplets.length; index++) {
+              const source = couplets[index];
+              const couplet = index + 1;
+              const letter = source && typeof source.right === "string"
+                ? normalizeMushairaLetter(source.right) : "";
+              const id = `${code}:${couplet}`;
+              if (!source || source.couplet !== couplet || seen.has(id) ||
+                  typeof source.right !== "string" || !source.right.trim() ||
+                  typeof source.left !== "string" || !source.left.trim() ||
+                  !letter || source.starts_with !== letter) {
+                throw new Error(`Invalid or repeated مشاعره couplet ${id}`);
+              }
+              const verse = {
+                id,
+                ghazal: Number(code),
+                couplet,
+                starts_with: letter,
+                right: source.right,
+                left: source.left
+              };
+              seen.add(id);
+              verses.push(verse);
+              if (!byLetter.has(letter)) byLetter.set(letter, []);
+              byLetter.get(letter).push(verse);
+            }
+          }
+          if (verses.length !== MUSHAIRA_COUPLET_COUNT) {
+            throw new Error(`Expected ${MUSHAIRA_COUPLET_COUNT} complete مشاعره couplets`);
+          }
+          MUSHAIRA_VERSES = verses;
+          mushairaByLetter = byLetter;
+          usedMushairaIds = new Set([...usedMushairaIds].filter(id => seen.has(id)));
+          saveMushairaHistory();
+          mushairaDataReady = true;
+          mushairaStatus.textContent = `همهٔ ${toFa(MUSHAIRA_VERSES.length)} بیت آماده است؛ حرف آغازین را وارد کنید.`;
+          mushairaSubmitButton.disabled = false;
+          mushairaRetryButton.hidden = true;
+          updateMushairaCount();
+        } catch (error) {
+          console.error("مشاعره data could not be loaded:", error);
+          mushairaStatus.textContent = "بارگذاری بیت‌ها ناموفق بود؛ اتصال را بررسی و دوباره تلاش کنید.";
+          mushairaSubmitButton.disabled = true;
+          mushairaRetryButton.hidden = false;
+        } finally {
+          mushairaLoadPromise = null;
+        }
+      })();
+      return mushairaLoadPromise;
+    }
+    function drawMushairaVerse() {
+      if (!mushairaDataReady) return;
+      clearMushairaResult();
+      const letter = normalizeMushairaLetter(mushairaLetterInput.value);
+      if (!letter) {
+        mushairaStatus.textContent = "لطفاً یک حرف فارسی یا عربی وارد کنید.";
+        mushairaLetterInput.focus();
+        return;
+      }
+      const candidates = mushairaByLetter.get(letter) || [];
+      if (!candidates.length) {
+        mushairaStatus.textContent = `در آغاز مصرع اول، بیتی با حرف «${letter}» پیدا نشد؛ حرف دیگری را امتحان کنید.`;
+        return;
+      }
+      const available = candidates.filter(verse => !usedMushairaIds.has(verse.id));
+      if (!available.length) {
+        mushairaStatus.textContent = `همهٔ ${toFa(candidates.length)} بیتِ آغازشونده با «${letter}» قبلاً نمایش داده شده‌اند. سابقه را پاک کنید یا حرف دیگری را برگزینید.`;
+        return;
+      }
+      const verse = available[randomIndex(available.length)];
+      usedMushairaIds.add(verse.id);
+      saveMushairaHistory();
+      mushairaResultLabel.textContent = `مصرع اول با حرف «${letter}» آغاز می‌شود`;
+      mushairaRight.textContent = verse.right;
+      mushairaLeft.textContent = verse.left;
+      mushairaGhazal.textContent = `غزل ${toFa(verse.ghazal)} · بیت ${toFa(verse.couplet)}`;
+      mushairaSource.href = `https://ganjoor.net/hafez/ghazal/sh${verse.ghazal}`;
+      mushairaResult.hidden = false;
+      mushairaStatus.textContent = `یک بیت تازه از میان ${toFa(available.length)} گزینهٔ باقی‌مانده انتخاب شد.`;
+      updateMushairaCount();
+    }
+    mushairaForm.addEventListener("submit", event => {
+      event.preventDefault();
+      drawMushairaVerse();
+    });
+    mushairaResetButton.addEventListener("click", () => {
+      usedMushairaIds.clear();
+      saveMushairaHistory();
+      clearMushairaResult();
+      updateMushairaCount();
+      mushairaStatus.textContent = "سابقهٔ این نشست پاک شد؛ می‌توانید از نو مشاعره کنید.";
+      mushairaLetterInput.focus();
+    });
+    mushairaRetryButton.addEventListener("click", loadMushairaData);
 
     async function loadFalData() {
       try {
@@ -427,15 +665,20 @@
     }
     function showPage(page) {
       const isGuide = page === "guide";
+      const isFortune = page === "fortune";
+      const isMushaira = page === "mushaira";
       pageLayout.classList.toggle("guide-mode", isGuide);
-      pageLayout.classList.toggle("fortune-mode", !isGuide);
+      pageLayout.classList.toggle("fortune-mode", isFortune);
+      pageLayout.classList.toggle("mushaira-mode", isMushaira);
       guidePage.hidden = !isGuide;
-      fortunePage.hidden = isGuide;
+      fortunePage.hidden = !isFortune;
+      mushairaPage.hidden = !isMushaira;
       guidePage.setAttribute("aria-hidden", String(!isGuide));
-      fortunePage.setAttribute("aria-hidden", String(isGuide));
+      fortunePage.setAttribute("aria-hidden", String(!isFortune));
+      mushairaPage.setAttribute("aria-hidden", String(!isMushaira));
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-      const target = isGuide ? guidePage : fortunePage;
+      const target = isGuide ? guidePage : isFortune ? fortunePage : mushairaPage;
       try { target.focus({ preventScroll: true }); } catch (_) { target.focus(); }
     }
     function preparePrintSheet() {
@@ -506,6 +749,13 @@
     }
     startFalButton.addEventListener("click", draw);
     newIntentionButton.addEventListener("click", () => showPage("guide"));
+    function openMushaira() {
+      showPage("mushaira");
+      loadMushairaData();
+    }
+    document.getElementById("openMushairaButton").addEventListener("click", openMushaira);
+    document.getElementById("openMushairaNav").addEventListener("click", openMushaira);
+    document.getElementById("mushairaBackButton").addEventListener("click", () => showPage("guide"));
     document.getElementById("printButton").addEventListener("click", () => {
       preparePrintSheet();
       window.print();
